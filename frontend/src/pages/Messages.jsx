@@ -16,7 +16,7 @@ const Messages = () => {
 
   const fetchConversations = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/messages/conversations');
+      const response = await axios.get('https://arcoirislogics-socialmediaapp.onrender.com/api/messages/conversations');
       setConversations(response.data);
     } catch (error) {
       console.error('Error fetching conversations:', error);
@@ -27,7 +27,7 @@ const Messages = () => {
 
   const fetchMessages = async (conversationId) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/messages/${conversationId}`);
+      const response = await axios.get(`https://arcoirislogics-socialmediaapp.onrender.com/api/messages/${conversationId}`);
       setMessages(response.data);
     } catch (error) {
       console.error('Error fetching messages:', error);
@@ -39,7 +39,7 @@ const Messages = () => {
     if (!newMessage.trim() || !selectedConversation) return;
 
     try {
-      const response = await axios.post('http://localhost:5000/api/messages/send', {
+      const response = await axios.post('https://arcoirislogics-socialmediaapp.onrender.com/api/messages/send', {
         recipientId: selectedConversation.recipientId,
         content: newMessage
       });

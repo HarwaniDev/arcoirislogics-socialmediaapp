@@ -21,7 +21,7 @@ const Profile = () => {
 
   const fetchProfile = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/users/profile/${userId || ''}`);
+      const response = await axios.get(`https://arcoirislogics-socialmediaapp.onrender.com/api/users/profile/${userId || ''}`);
       setProfile(response.data);
       setPosts(response.data.posts || []);
       setEditData({
@@ -38,7 +38,7 @@ const Profile = () => {
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.put('http://localhost:5000/api/users/profile', editData);
+      const response = await axios.put('https://arcoirislogics-socialmediaapp.onrender.com/api/users/profile', editData);
       setProfile(response.data.user);
       setEditing(false);
     } catch (error) {
@@ -48,7 +48,7 @@ const Profile = () => {
 
   const handleFollow = async () => {
     try {
-      await axios.post(`http://localhost:5000/api/users/follow/${userId}`);
+      await axios.post(`https://arcoirislogics-socialmediaapp.onrender.com/api/users/follow/${userId}`);
       fetchProfile(); // Refresh to get updated follower count
     } catch (error) {
       console.error('Error following user:', error);

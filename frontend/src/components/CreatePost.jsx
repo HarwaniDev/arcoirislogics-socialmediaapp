@@ -13,7 +13,7 @@ const CreatePost = ({ onPostCreated }) => {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/posts', {
+      const response = await axios.post('https://arcoirislogics-socialmediaapp.onrender.com/api/posts', {
         content,
         generateImageFromText: generateImage
       });

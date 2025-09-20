@@ -18,7 +18,7 @@ const PostCard = ({ post, onPostUpdate, onPostDelete }) => {
 
   const handleLike = async () => {
     try {
-      const response = await axios.post(`http://localhost:5000/api/posts/${post._id}/like`);
+      const response = await axios.post(`https://arcoirislogics-socialmediaapp.onrender.com/api/posts/${post._id}/like`);
       setLiked(response.data.isLiked);
       setLikesCount(response.data.likesCount);
     } catch (error) {
@@ -31,7 +31,7 @@ const PostCard = ({ post, onPostUpdate, onPostDelete }) => {
     if (!newComment.trim()) return;
 
     try {
-      const response = await axios.post(`http://localhost:5000/api/posts/${post._id}/comments`, {
+      const response = await axios.post(`https://arcoirislogics-socialmediaapp.onrender.com/api/posts/${post._id}/comments`, {
         content: newComment
       });
       setComments([...comments, response.data.comment]);
@@ -44,7 +44,7 @@ const PostCard = ({ post, onPostUpdate, onPostDelete }) => {
   const handleDelete = async () => {
     if (window.confirm('Are you sure you want to delete this post?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/posts/${post._id}`);
+        await axios.delete(`https://arcoirislogics-socialmediaapp.onrender.com/api/posts/${post._id}`);
         onPostDelete(post._id);
       } catch (error) {
         console.error('Error deleting post:', error);

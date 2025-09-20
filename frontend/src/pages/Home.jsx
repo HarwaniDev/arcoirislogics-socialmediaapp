@@ -11,7 +11,7 @@ const Home = () => {
 
   const fetchPosts = async (pageNum = 1, append = false) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/posts?page=${pageNum}&limit=10`);
+      const response = await axios.get(`https://arcoirislogics-socialmediaapp.onrender.com/api/posts?page=${pageNum}&limit=10`);
       const { posts: newPosts, pagination } = response.data;
       
       if (append) {
